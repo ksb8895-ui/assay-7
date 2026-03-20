@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated Essay Master Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --stage-indigo: 99, 102, 241;
+            --stage-rose: 244, 63, 94;
+            --stage-emerald: 16, 185, 129;
+            --stage-amber: 245, 158, 11;
+            --stage-violet: 139, 92, 246;
+            --stage-cyan: 6, 182, 212;
+            --stage-orange: 249, 115, 22;
+            --stage-teal: 20, 184, 166;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .font-serif {
+            font-family: 'Noto Serif KR', serif;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        .colorful-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -6px rgba(0, 0, 0, 0.1), 0 0 20px 0 rgba(99, 102, 241, 0.1);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #6366f1, #ec4899);
+            border-radius: 10px;
+        }
+
+        /* Stage dynamic classes */
+        .stage-active-indigo { border-color: rgb(var(--stage-indigo)); background-color: rgba(var(--stage-indigo), 0.05); box-shadow: 0 0 30px rgba(var(--stage-indigo), 0.2); }
+        .stage-active-rose { border-color: rgb(var(--stage-rose)); background-color: rgba(var(--stage-rose), 0.05); box-shadow: 0 0 30px rgba(var(--stage-rose), 0.2); }
+        .stage-active-emerald { border-color: rgb(var(--stage-emerald)); background-color: rgba(var(--stage-emerald), 0.05); box-shadow: 0 0 30px rgba(var(--stage-emerald), 0.2); }
+        .stage-active-amber { border-color: rgb(var(--stage-amber)); background-color: rgba(var(--stage-amber), 0.05); box-shadow: 0 0 30px rgba(var(--stage-amber), 0.2); }
+        .stage-active-violet { border-color: rgb(var(--stage-violet)); background-color: rgba(var(--stage-violet), 0.05); box-shadow: 0 0 30px rgba(var(--stage-violet), 0.2); }
+        .stage-active-cyan { border-color: rgb(var(--stage-cyan)); background-color: rgba(var(--stage-cyan), 0.05); box-shadow: 0 0 30px rgba(var(--stage-cyan), 0.2); }
+        .stage-active-orange { border-color: rgb(var(--stage-orange)); background-color: rgba(var(--stage-orange), 0.05); box-shadow: 0 0 30px rgba(var(--stage-orange), 0.2); }
+        .stage-active-teal { border-color: rgb(var(--stage-teal)); background-color: rgba(var(--stage-teal), 0.05); box-shadow: 0 0 30px rgba(var(--stage-teal), 0.2); }
+
+        .floating-element {
+            animation: floating 6s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .paper-texture {
+            background-color: #fff;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            background-blend-mode: soft-light;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.36.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="min-h-screen">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
